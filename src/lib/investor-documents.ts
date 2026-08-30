@@ -29,6 +29,7 @@ export type DocSectionKey =
   | "financial-results"
   | "shareholding-pattern"
   | "corporate-governance"
+  | "agm"
   | "announcements"
   | "board-committees"
   | "policies-codes"
@@ -40,7 +41,7 @@ export interface DocSection {
   blurb: string;
 }
 
-/** The eight libraries SEBI LODR expects a listed company to maintain. */
+/** The libraries SEBI LODR expects a listed company to maintain. */
 export const docSections: DocSection[] = [
   {
     key: "annual-reports",
@@ -61,6 +62,12 @@ export const docSections: DocSection[] = [
     key: "corporate-governance",
     label: "Corporate Governance Reports",
     blurb: "Quarterly governance reports filed under Regulation 27(2).",
+  },
+  {
+    key: "agm",
+    label: "AGM",
+    blurb:
+      "Notices, proceedings, scrutinizer reports and voting results of general meetings.",
   },
   {
     key: "announcements",
@@ -108,6 +115,13 @@ export const investorDocuments: InvestorDocument[] = [
     section: "annual-reports",
     period: "FY 2025-26",
     file: "AnnualReport_2025-2026.pdf",
+  },
+  {
+    title: "31st AGM Proceedings",
+    section: "agm",
+    period: "25 August 2026",
+    file: "31st_AGM_Proceedings_25-08-2026.pdf",
+    date: "2026-08-25",
   },
 ];
 
