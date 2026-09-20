@@ -86,9 +86,9 @@ Engineering for demanding defense, aerospace, and critical infrastructure enviro
 ## Contact Information
 
 **Headquarters:**
-Empire Square, Plot No 233-A, 234 & 235, 3rd Floor
-Road No 36, Jubilee Hills
-Hyderabad – 500 033, Telangana, India
+9th Floor, Wing-B, Plot No. 11, Survey No. 9
+Mahaveer The Watermark, Hitech City
+Kondapur, Serilingampally, Hyderabad, Telangana 500084, India
 
 **Phone:** +91 93966 10682 | +91-40-2753 1324 to 26
 

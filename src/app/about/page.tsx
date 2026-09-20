@@ -178,7 +178,7 @@ export default function AboutPage() {
 
       <CTABand
         title="Visit our Hyderabad facility"
-        intro="See the full product lifecycle — R&D, manufacturing, testing and calibration — under one roof in Jubilee Hills."
+        intro="See the full product lifecycle — R&D, manufacturing, testing and calibration — under one roof in Hyderabad."
         primary={{ label: "Get in touch", href: "/contact" }}
         secondary={{ label: "Manufacturing & R&D", href: "/manufacturing" }}
       />

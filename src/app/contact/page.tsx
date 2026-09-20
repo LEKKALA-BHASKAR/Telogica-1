@@ -104,7 +104,7 @@ export default function ContactPage() {
                 <div className="glow-blob absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 opacity-50" />
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-white">
                   <MapPin className="h-9 w-9 text-teal" />
-                  <p className="mt-3 font-semibold">Jubilee Hills, Hyderabad</p>
+                  <p className="mt-3 font-semibold">Kondapur, Hitech City, Hyderabad</p>
                   <p className="mt-1 text-sm text-fog underline-offset-4 group-hover:underline">Open in Google Maps</p>
                 </div>
               </div>

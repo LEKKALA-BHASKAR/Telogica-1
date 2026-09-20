@@ -458,7 +458,7 @@ export const investorsIntro =
 export const contactSeo = {
   title: "Contact Telogica Limited | Hyderabad, India",
   description:
-    "Contact Telogica Limited for product enquiries, quotes, support or investor questions. Registered office: Jubilee Hills, Hyderabad. Email sales@telogica.com.",
+    "Contact Telogica Limited for product enquiries, quotes, support or investor questions. Registered office: Kondapur, Hitech City, Hyderabad. Email sales@telogica.com.",
 };
 
 export const contactIntro =

@@ -22,11 +22,11 @@ function JsonLd({ data }: { data: Record<string, unknown> }) {
 export function OrganizationSchema() {
   const address = {
     "@type": "PostalAddress",
-    streetAddress: `${site.address.line1}, ${site.address.line2}`,
-    addressLocality: "Hyderabad",
-    addressRegion: "Telangana",
-    postalCode: "500033",
-    addressCountry: "IN",
+    streetAddress: site.address.street,
+    addressLocality: site.address.locality,
+    addressRegion: site.address.region,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.country,
   };
 
   return (
@@ -54,7 +54,6 @@ export function OrganizationSchema() {
           "@type": "Place",
           name: "Telogica Limited — Hyderabad facility",
           address,
-          geo: { "@type": "GeoCoordinates", latitude: 17.430595, longitude: 78.409771 },
         },
         areaServed: { "@type": "Country", name: "India" },
         knowsAbout: [

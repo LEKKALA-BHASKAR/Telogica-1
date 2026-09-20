@@ -15,9 +15,17 @@ export const site = {
   },
   phones: ["+91 93966 10682", "+91-40-2753 1324 to 26", "+91-40-2753 5423"],
   address: {
-    line1: "Empire Square, Plot No 233-A, 234 & 235",
-    line2: "3rd Floor, Road No 36, Jubilee Hills",
-    city: "Hyderabad – 500 033, Telangana, India",
+    // Display lines, as printed on statutory filings.
+    line1: "9th Floor, Wing-B, Plot No. 11, Survey No. 9",
+    line2: "Mahaveer The Watermark, Hitech City",
+    city: "Kondapur, Serilingampally, Hyderabad, Telangana 500084, India",
+    // Structured components, for the schema.org PostalAddress in Seo.tsx.
+    street:
+      "9th Floor, Wing-B, Plot No. 11, Survey No. 9, Mahaveer The Watermark, Hitech City, Kondapur, Serilingampally",
+    locality: "Hyderabad",
+    region: "Telangana",
+    postalCode: "500084",
+    country: "IN",
   },
   hours: "Mon – Sat: 10:00 AM – 6:00 PM IST",
   social: {
@@ -25,8 +33,10 @@ export const site = {
     facebook: "https://www.facebook.com/aishwaryatechtele",
     youtube: "https://www.youtube.com/user/aishwaryatechtele",
   },
+  // Queried by name rather than pinned by coordinate, so the pin follows the
+  // building rather than a lat/long that has to be re-verified on every move.
   maps:
-    "https://maps.google.com/maps?ll=17.430595,78.409771&z=15&q=Jubilee%20Hills%20Hyderabad%2C%20Telangana",
+    "https://maps.google.com/maps?q=Mahaveer%20The%20Watermark%2C%20Plot%20No%2011%2C%20Survey%20No%209%2C%20Kondapur%2C%20Hitech%20City%2C%20Hyderabad%2C%20Telangana%20500084",
 };
 
 export const nav = [
