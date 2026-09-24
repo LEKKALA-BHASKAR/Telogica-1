@@ -1,46 +1,27 @@
 {
-  "name": "telogica-commerce",
+  "name": "telogica",
   "version": "2.0.0",
   "private": true,
-  "description": "Telogica full-stack commerce platform — Next.js (React) storefront on an Express + MongoDB API",
+  "description": "Telogica full-stack commerce platform. frontend/ is the Next.js site, backend/ the Express + MongoDB API \u2014 each is its own npm project and deploys on its own.",
   "scripts": {
     "dev": "concurrently -n web,api -c cyan,magenta \"npm:dev:web\" \"npm:dev:api\"",
-    "dev:web": "next dev",
-    "dev:api": "npm --prefix server run dev",
-    "build": "npm run check:docs && next build",
-    "check:docs": "node scripts/check-investor-docs.mjs",
-    "build:api": "npm --prefix server run build",
-    "build:all": "npm run build:api && npm run build",
+    "dev:web": "npm --prefix frontend run dev",
+    "dev:api": "npm --prefix backend run dev",
+    "build": "npm run build:api && npm run build:web",
+    "build:web": "npm --prefix frontend run build",
+    "build:api": "npm --prefix backend run build",
     "start": "concurrently -n web,api -c cyan,magenta \"npm:start:web\" \"npm:start:api\"",
-    "start:web": "next start",
-    "start:api": "npm --prefix server run start",
-    "seed": "npm --prefix server run seed",
-    "seed:fresh": "npm --prefix server run seed -- --fresh",
-    "seed:destroy": "npm --prefix server run seed:destroy",
-    "setup": "npm install && npm --prefix server install",
-    "setup:ci": "npm ci && npm ci --prefix server",
-    "typecheck": "tsc --noEmit && npm --prefix server run typecheck",
-    "lint": "next lint",
-    "fetch:bse": "python3 scripts/fetch_bse.py"
-  },
-  "dependencies": {
-    "@reduxjs/toolkit": "^2.5.0",
-    "axios": "^1.7.9",
-    "framer-motion": "^11.11.0",
-    "next": "14.2.15",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-hot-toast": "^2.5.1",
-    "react-redux": "^9.2.0"
+    "start:web": "npm --prefix frontend run start",
+    "start:api": "npm --prefix backend run start",
+    "seed": "npm --prefix backend run seed",
+    "seed:fresh": "npm --prefix backend run seed -- --fresh",
+    "seed:destroy": "npm --prefix backend run seed:destroy",
+    "setup": "npm install && npm --prefix frontend install && npm --prefix backend install",
+    "setup:ci": "npm ci && npm ci --prefix frontend && npm ci --prefix backend",
+    "typecheck": "npm --prefix frontend run typecheck && npm --prefix backend run typecheck",
+    "lint": "npm --prefix frontend run lint"
   },
   "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "autoprefixer": "^10.4.20",
-    "concurrently": "^9.1.2",
-    "postcss": "^8.4.47",
-    "tailwindcss": "^3.4.14",
-    "typescript": "^5.6.3"
+    "concurrently": "^9.1.2"
   }
 }

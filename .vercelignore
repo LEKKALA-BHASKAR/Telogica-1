@@ -1,6 +1,0 @@
-server
-dist
-.next
-node_modules
-.git
-!.env.local.example

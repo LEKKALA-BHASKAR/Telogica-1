@@ -1,10 +1,16 @@
-/node_modules
-/.next
-/out
-/build
+# Dependencies and build output, in either app
+node_modules
+.next
+out
+build
+dist
 *.tsbuildinfo
 next-env.d.ts
+
 .DS_Store
 npm-debug.log*
 .env*.local
 .venv/
+
+# Raw supplier photos and spreadsheets — kept locally, hosted on Google Drive.
+source-assets/

@@ -3,7 +3,11 @@ services:
     name: telogica-api
     env: node
     plan: free
-    buildCommand: npm install && npm install --prefix server && npm run build:all
+    # The API only. The website in frontend/ deploys separately (Vercel, with
+    # its Root Directory set to `frontend`).
+    rootDir: backend
+    # --include=dev: NODE_ENV=production below would otherwise skip TypeScript.
+    buildCommand: npm install --include=dev && npm run build
     startCommand: npm start
     envVars:
       - key: NODE_ENV
