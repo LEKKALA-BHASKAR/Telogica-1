@@ -15,7 +15,7 @@ export const site = {
   email: {
     sales: "sales@telogica.com",
     support: "support@telogica.com",
-    investors: "investors@telogica.com",
+    investors: "legal@telogica.com",
   },
   phones: ["+91 93966 10682", "+91-40-2753 1324 to 26", "+91-40-2753 5423"],
   address: {

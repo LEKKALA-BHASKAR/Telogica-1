@@ -22,7 +22,8 @@ export function Logo({
       <img
         src={src || (variant === "white" ? "/logo-white.png" : "/logo-color.png")}
         alt={alt}
-        className="h-8 w-auto transition-transform duration-300 group-hover:scale-[1.03]"
+        className="h-9 w-auto opacity-95 drop-shadow-[0_0_10px_rgba(22,192,168,0.28)] transition duration-300 group-hover:opacity-100 group-hover:drop-shadow-[0_0_14px_rgba(22,192,168,0.4)]"
+        style={{ imageRendering: "auto" }}
       />
     </Link>
   );

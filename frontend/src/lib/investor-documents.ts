@@ -37,7 +37,28 @@ export type DocSectionKey =
   | "announcements"
   | "board-committees"
   | "policies-codes"
-  | "investor-grievance";
+  | "investor-grievance"
+  | "other-information"
+  | "closure-of-trading-window"
+  | "integrated-governance"
+  | "new-and-old-name"
+  | "independent-directors-terms"
+  | "related-party-transactions-policy"
+  | "grievance-email"
+  | "egm-notices"
+  | "secretarial-compliance-reports"
+  | "annual-returns"
+  | "familiarisation"
+  | "rsca"
+  | "open-offer"
+  | "registered-office-address"
+  | "board-of-directors"
+  | "company-secretary-compliance-officer"
+  | "name-of-rta"
+  | "code-of-ethics"
+  | "code-of-conduct"
+  | "investor-queries"
+  | "newspaper-publication";
 
 export interface DocSection {
   /** URL segment, and the key documents are filed under. */
@@ -98,6 +119,111 @@ export const docSections: DocSection[] = [
     key: "investor-grievance",
     label: "Investor Grievance / Registrar & Transfer Agent",
     blurb: "Grievance redressal, RTA contact details and shareholder services.",
+  },
+  {
+    key: "other-information",
+    label: "Other Information",
+    blurb: "Other statutory information and disclosures for shareholders.",
+  },
+  {
+    key: "closure-of-trading-window",
+    label: "Closure of Trading Window",
+    blurb: "Trading window closure intimations under the SEBI insider trading regulations.",
+  },
+  {
+    key: "integrated-governance",
+    label: "Integrated Governance",
+    blurb: "Integrated filing on governance and related disclosures.",
+  },
+  {
+    key: "new-and-old-name",
+    label: "New Name and Old Name of the Listed Entity",
+    blurb: "Details of the change of name of the company.",
+  },
+  {
+    key: "independent-directors-terms",
+    label: "Terms and Conditions of Appointment of Independent Directors",
+    blurb: "Terms of appointment of the independent directors of the company.",
+  },
+  {
+    key: "related-party-transactions-policy",
+    label: "Policy on Dealing with Related Party Transactions",
+    blurb: "Policy governing materiality of and dealing with related party transactions.",
+  },
+  {
+    key: "grievance-email",
+    label: "Email Address for Grievance Redressal",
+    blurb: "Email address and other details for investor grievance redressal.",
+  },
+  {
+    key: "egm-notices",
+    label: "EGM Notices",
+    blurb: "Notices and proceedings of extraordinary general meetings.",
+  },
+  {
+    key: "secretarial-compliance-reports",
+    label: "Secretarial Compliance Reports",
+    blurb: "Annual secretarial compliance reports filed under Regulation 24A.",
+  },
+  {
+    key: "annual-returns",
+    label: "Annual Returns",
+    blurb: "Annual returns of the company filed under the Companies Act.",
+  },
+  {
+    key: "familiarisation",
+    label: "Familiarisation",
+    blurb: "Familiarisation programme for independent directors.",
+  },
+  {
+    key: "rsca",
+    label: "RSCA",
+    blurb: "Reconciliation of Share Capital Audit reports.",
+  },
+  {
+    key: "open-offer",
+    label: "Open Offer",
+    blurb: "Documents relating to open offers for the shares of the company.",
+  },
+  {
+    key: "registered-office-address",
+    label: "Registered Office Address",
+    blurb: "Registered office address of the company.",
+  },
+  {
+    key: "board-of-directors",
+    label: "Board of Directors",
+    blurb: "Composition of the Board of Directors.",
+  },
+  {
+    key: "company-secretary-compliance-officer",
+    label: "Company Secretary and Compliance Officer",
+    blurb: "Contact details of the Company Secretary and Compliance Officer.",
+  },
+  {
+    key: "name-of-rta",
+    label: "Name of RTA",
+    blurb: "Registrar and Transfer Agent details.",
+  },
+  {
+    key: "code-of-ethics",
+    label: "Code of Ethics",
+    blurb: "Code of ethics for directors and employees.",
+  },
+  {
+    key: "code-of-conduct",
+    label: "Code of Conduct",
+    blurb: "Code of conduct for the Board and senior management.",
+  },
+  {
+    key: "investor-queries",
+    label: "Investor Queries",
+    blurb: "Contact details for investor queries.",
+  },
+  {
+    key: "newspaper-publication",
+    label: "Newspaper Publication",
+    blurb: "Notices and results published in newspapers.",
   },
 ];
 

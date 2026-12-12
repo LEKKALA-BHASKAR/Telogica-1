@@ -21,6 +21,8 @@ interface Draft {
   images: string[];
   features: string[];
   specs: { key: string; value: string }[];
+  subCategory: string;
+  applications: string[];
   tags: string[];
   price: number;
   mrp: number;
@@ -41,6 +43,8 @@ const EMPTY: Draft = {
   images: [],
   features: [],
   specs: [],
+  subCategory: "",
+  applications: [],
   tags: [],
   price: 0,
   mrp: 0,
@@ -62,6 +66,8 @@ function toDraft(product: ApiProduct): Draft {
     images: product.images ?? [],
     features: product.features ?? [],
     specs: product.specs ?? [],
+    subCategory: product.subCategory ?? "",
+    applications: product.applications ?? [],
     tags: product.tags ?? [],
     price: product.price,
     mrp: product.mrp,
@@ -126,6 +132,7 @@ export function ProductEditor({
       features: draft.features.filter(Boolean),
       tags: draft.tags.filter(Boolean),
       specs: draft.specs.filter((s) => s.key && s.value),
+      applications: draft.applications.map((a) => a.trim()).filter(Boolean),
     };
 
     try {
@@ -237,6 +244,33 @@ export function ProductEditor({
               maxLength={400}
               value={draft.shortDescription}
               onChange={(e) => set("shortDescription", e.target.value)}
+              className={inputClass}
+            />
+          </Field>
+
+          <Field
+            label="Category"
+            htmlFor="p-subcat"
+            hint="Product family, e.g. RF Power Amplifiers or Optical Instruments. Used for the Category filter on the Products page."
+          >
+            <input
+              id="p-subcat"
+              value={draft.subCategory}
+              onChange={(e) => set("subCategory", e.target.value)}
+              className={inputClass}
+            />
+          </Field>
+
+          <Field
+            label="Applications"
+            htmlFor="p-apps"
+            hint="One per line, e.g. Radar systems. Shown on the product page and used for the Applications filter."
+          >
+            <textarea
+              id="p-apps"
+              rows={4}
+              value={draft.applications.join("\n")}
+              onChange={(e) => set("applications", e.target.value.split("\n"))}
               className={inputClass}
             />
           </Field>

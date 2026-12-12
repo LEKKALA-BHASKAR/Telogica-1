@@ -26,6 +26,7 @@ export const productDetailGroup = defineGroup({
     skuLabel: "SKU",
     featuresHeading: "Key features",
     specsHeading: "Specifications",
+    applicationsHeading: "Applications",
     related: {
       title: "Related instruments",
       linkLabel: "View {category}",

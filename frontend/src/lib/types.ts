@@ -32,6 +32,9 @@ export interface ApiProduct {
   images: string[];
   features: string[];
   specs?: { key: string; value: string }[];
+  /** Product family within a sector (the Category filter). */
+  subCategory?: string;
+  applications?: string[];
   tags?: string[];
   price: number;
   mrp: number;

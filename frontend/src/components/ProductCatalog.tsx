@@ -48,6 +48,8 @@ interface Facets {
   sectors: { name: Category; count: number }[];
   priceRange: { min: number; max: number };
   counts: { total: number; buyable: number; quoteOnly: number };
+  subCategories?: { name: string; count: number }[];
+  applications?: { name: string; count: number }[];
 }
 
 const PAGE_SIZE = 12;
@@ -63,6 +65,8 @@ export function ProductCatalog({ copy }: { copy: ProductCatalogCopy }) {
   const [sort, setSort] = useState("relevance");
   const [buyableOnly, setBuyableOnly] = useState(false);
   const [inStockOnly, setInStockOnly] = useState(false);
+  const [subCategory, setSubCategory] = useState("");
+  const [application, setApplication] = useState("");
   const [page, setPage] = useState(1);
 
   const [loading, setLoading] = useState(true);
@@ -78,7 +82,7 @@ export function ProductCatalog({ copy }: { copy: ProductCatalogCopy }) {
   // Any filter change resets to the first page.
   useEffect(() => {
     setPage(1);
-  }, [sector, debouncedQuery, sort, buyableOnly, inStockOnly]);
+  }, [sector, debouncedQuery, sort, buyableOnly, inStockOnly, subCategory, application]);
 
   useEffect(() => {
     apiGetWithMeta<Facets>("/products/facets")
@@ -95,8 +99,10 @@ export function ProductCatalog({ copy }: { copy: ProductCatalogCopy }) {
       ...(debouncedQuery ? { q: debouncedQuery } : {}),
       ...(buyableOnly ? { buyable: true } : {}),
       ...(inStockOnly ? { inStock: true } : {}),
+      ...(subCategory ? { subCategory } : {}),
+      ...(application ? { application } : {}),
     }),
-    [page, sort, sector, debouncedQuery, buyableOnly, inStockOnly]
+    [page, sort, sector, debouncedQuery, buyableOnly, inStockOnly, subCategory, application]
   );
 
   const load = useCallback(async () => {
@@ -139,7 +145,11 @@ export function ProductCatalog({ copy }: { copy: ProductCatalogCopy }) {
             return (
               <button
                 key={s}
-                onClick={() => setSector(s)}
+                onClick={() => {
+                  setSector(s);
+                  setSubCategory("");
+                  setApplication("");
+                }}
                 aria-pressed={sector === s}
                 className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all ${
                   sector === s
@@ -188,6 +198,42 @@ export function ProductCatalog({ copy }: { copy: ProductCatalogCopy }) {
           </select>
         </div>
       </div>
+
+      {/* Category and Applications — offered once a sector with such products is chosen. */}
+      {sector === "Defence" && (facets?.subCategories?.length || facets?.applications?.length) ? (
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          {!!facets?.subCategories?.length && (
+            <select
+              value={subCategory}
+              onChange={(e) => setSubCategory(e.target.value)}
+              aria-label="Filter by category"
+              className="rounded-full border border-line bg-base-800 px-4 py-2.5 text-sm text-white outline-none transition focus:border-teal"
+            >
+              <option value="">All categories</option>
+              {facets.subCategories.map((s) => (
+                <option key={s.name} value={s.name}>
+                  {s.name} ({s.count})
+                </option>
+              ))}
+            </select>
+          )}
+          {!!facets?.applications?.length && (
+            <select
+              value={application}
+              onChange={(e) => setApplication(e.target.value)}
+              aria-label="Filter by application"
+              className="rounded-full border border-line bg-base-800 px-4 py-2.5 text-sm text-white outline-none transition focus:border-teal"
+            >
+              <option value="">All applications</option>
+              {facets.applications.map((a) => (
+                <option key={a.name} value={a.name}>
+                  {a.name} ({a.count})
+                </option>
+              ))}
+            </select>
+          )}
+        </div>
+      ) : null}
 
       <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
         <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-fog">

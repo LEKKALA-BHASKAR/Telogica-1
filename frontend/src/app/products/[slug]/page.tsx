@@ -122,6 +122,11 @@ export default async function ProductPage({ params }: { params: { slug: string }
               >
                 {product.category}
               </Link>
+              {product.subCategory && (
+                <span className="rounded-full border border-line px-3 py-1 text-xs font-semibold text-fog-bright">
+                  {product.subCategory}
+                </span>
+              )}
               <span className="text-xs text-fog-dim">{c.skuLabel} {product.sku}</span>
             </div>
 
@@ -149,6 +154,24 @@ export default async function ProductPage({ params }: { params: { slug: string }
                     <li key={i} className="flex items-start gap-2.5 text-sm text-white">
                       <Check className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
                       <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {product.applications && product.applications.length > 0 && (
+              <div className="mt-8">
+                <h2 className="text-sm font-semibold uppercase tracking-wider text-fog">
+                  {c.applicationsHeading}
+                </h2>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {product.applications.map((application) => (
+                    <li
+                      key={application}
+                      className="rounded-full border border-line bg-base-800 px-3 py-1.5 text-sm text-white"
+                    >
+                      {application}
                     </li>
                   ))}
                 </ul>

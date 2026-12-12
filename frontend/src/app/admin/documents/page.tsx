@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
-import { apiDelete, apiGet, apiPatch, apiPost, apiUpload, refreshSite, toApiError } from "@/lib/api";
+import { apiDelete, apiGet, apiPatch, apiPost, apiPut, apiUpload, refreshSite, toApiError } from "@/lib/api";
 import { docSections, type DocSection } from "@/lib/investor-documents";
 import { investorSectionsGroup } from "@/content/groups/investor-sections";
 import { mergeContent } from "@/content/engine";
@@ -68,6 +68,7 @@ export default function AdminDocumentsPage() {
   const [editingId, setEditingId] = useState<string | null>(null);
   /** Sections as edited in Admin → Content → Investor document sections. */
   const [sections, setSections] = useState<DocSection[]>(investorSectionsGroup.defaults.sections);
+  const [newSection, setNewSection] = useState({ label: "", blurb: "", layout: "list" });
   const fileInput = useRef<HTMLInputElement>(null);
 
   const load = useCallback(async () => {
@@ -182,6 +183,39 @@ export default function AdminDocumentsPage() {
       await Promise.all([load(), refreshSite()]);
     } catch (err) {
       toast.error(toApiError(err).message);
+    }
+  }
+
+  /** Appends a section heading to the investor library and saves it to the site content. */
+  async function addSection() {
+    const label = newSection.label.trim();
+    const key = label
+      .toLowerCase()
+      .replace(/&/g, " and ")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+    if (!key) {
+      toast.error("Enter a name for the section");
+      return;
+    }
+    if (sections.some((s) => s.key === key)) {
+      toast.error("A section with this name already exists");
+      return;
+    }
+    setBusy(true);
+    try {
+      const next = [...sections, { key, label, blurb: newSection.blurb.trim(), layout: newSection.layout }];
+      await apiPut(`/admin/content/${encodeURIComponent(investorSectionsGroup.key)}`, {
+        value: { sections: next },
+      });
+      await refreshSite();
+      setSections(next);
+      setNewSection({ label: "", blurb: "", layout: "list" });
+      toast.success(`Added "${label}"`);
+    } catch (err) {
+      toast.error(toApiError(err).message);
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -342,6 +376,47 @@ export default function AdminDocumentsPage() {
         >
           {editingId ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
           {editingId ? "Save changes" : "Publish"}
+        </button>
+      </div>
+
+      {/* New section headings for the investor library */}
+      <div className="mt-6 rounded-2xl border border-line bg-base-800 p-5">
+        <h3 className="text-sm font-semibold text-white">Add a section heading</h3>
+        <p className="mt-1 text-xs text-fog-dim">
+          Creates a new library on /investors/documents. Then pick it under “Section” when
+          publishing a document. Rename, reorder or remove sections in Content → Investor
+          document sections.
+        </p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <input
+            value={newSection.label}
+            onChange={(e) => setNewSection((v) => ({ ...v, label: e.target.value }))}
+            placeholder="Heading, e.g. Postal Ballot"
+            className="rounded-xl border border-line bg-base-900 px-3 py-2 text-sm text-white"
+          />
+          <select
+            value={newSection.layout}
+            onChange={(e) => setNewSection((v) => ({ ...v, layout: e.target.value }))}
+            className="rounded-xl border border-line bg-base-900 px-3 py-2 text-sm text-white"
+          >
+            <option value="list">List — one row per document</option>
+            <option value="cards">Cards — cover, year, View and Download</option>
+          </select>
+          <textarea
+            value={newSection.blurb}
+            onChange={(e) => setNewSection((v) => ({ ...v, blurb: e.target.value }))}
+            placeholder="Short description (optional)"
+            rows={2}
+            className="rounded-xl border border-line bg-base-900 px-3 py-2 text-sm text-white sm:col-span-2"
+          />
+        </div>
+        <button
+          type="button"
+          onClick={addSection}
+          disabled={busy || !newSection.label.trim()}
+          className="mt-4 inline-flex items-center gap-2 rounded-md bg-teal px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+        >
+          <Plus className="h-4 w-4" /> Add section
         </button>
       </div>
 

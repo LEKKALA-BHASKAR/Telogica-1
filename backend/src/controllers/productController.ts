@@ -18,7 +18,7 @@ const SORTS: Record<string, Record<string, 1 | -1>> = {
 };
 
 const LIST_FIELDS =
-  "name slug sku category sectors images price mrp stock requiresQuote rating numReviews warrantyMonths shortDescription isFeatured isActive legacyId createdAt";
+  "name slug sku category sectors images price mrp stock requiresQuote rating numReviews warrantyMonths shortDescription subCategory isFeatured isActive legacyId createdAt";
 
 /**
  * Products are addressable by slug (canonical), by the id carried over from the
@@ -40,6 +40,8 @@ function buildFilter(query: Record<string, unknown>, includeInactive = false): F
 
   if (query.category) filter.category = query.category as string;
   if (query.sector) filter.sectors = query.sector as string;
+  if (query.subCategory) filter.subCategory = query.subCategory as string;
+  if (query.application) filter.applications = query.application as string;
   if (query.featured) filter.isFeatured = true;
   if (query.inStock) filter.stock = { $gt: 0 };
   if (query.buyable) filter.requiresQuote = false;
@@ -79,7 +81,7 @@ export const listProducts = asyncHandler(async (req: Request, res: Response) => 
 
 /** Filter metadata for the catalogue sidebar — counts per sector and price bounds. */
 export const getFacets = asyncHandler(async (_req: Request, res: Response) => {
-  const [bySector, priceRange, totals] = await Promise.all([
+  const [bySector, priceRange, totals, bySubCategory, byApplication] = await Promise.all([
     Product.aggregate<{ _id: string; count: number }>([
       { $match: { isActive: true } },
       { $unwind: "$sectors" },
@@ -101,11 +103,24 @@ export const getFacets = asyncHandler(async (_req: Request, res: Response) => {
         },
       },
     ]),
+    Product.aggregate<{ _id: string; count: number }>([
+      { $match: { isActive: true, subCategory: { $ne: "" } } },
+      { $group: { _id: "$subCategory", count: { $sum: 1 } } },
+      { $sort: { _id: 1 } },
+    ]),
+    Product.aggregate<{ _id: string; count: number }>([
+      { $match: { isActive: true } },
+      { $unwind: "$applications" },
+      { $group: { _id: "$applications", count: { $sum: 1 } } },
+      { $sort: { _id: 1 } },
+    ]),
   ]);
 
   res.json({
     success: true,
     data: {
+      subCategories: bySubCategory.map((s) => ({ name: s._id, count: s.count })),
+      applications: byApplication.map((a) => ({ name: a._id, count: a.count })),
       sectors: bySector.map((s) => ({ name: s._id, count: s.count })),
       priceRange: { min: priceRange[0]?.min ?? 0, max: priceRange[0]?.max ?? 0 },
       counts: {

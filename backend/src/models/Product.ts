@@ -24,6 +24,10 @@ export interface IProduct {
   images: string[];
   features: string[];
   specs: ISpec[];
+  /** Product family within a sector, e.g. "RF Power Amplifiers" — the Category filter. */
+  subCategory: string;
+  /** Where the product is used, e.g. "Radar systems" — the Applications filter. */
+  applications: string[];
   tags: string[];
   /** Selling price in INR. Zero is only valid on a quote-only product. */
   price: number;
@@ -68,6 +72,8 @@ const productSchema = new Schema<IProduct, ProductModel>(
       type: [{ key: { type: String, required: true }, value: { type: String, required: true } }],
       default: [],
     },
+    subCategory: { type: String, default: "", trim: true, index: true },
+    applications: { type: [String], default: [], index: true },
     tags: { type: [String], default: [], index: true },
     price: {
       type: Number,

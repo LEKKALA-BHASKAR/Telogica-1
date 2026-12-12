@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { listProducts } from "@/lib/server-api";
-import { docSections, documentHref, isLocalDocument } from "@/lib/investor-documents";
+import { documentHref, isLocalDocument } from "@/lib/investor-documents";
+import { getContent } from "@/content/server";
+import { investorSectionsGroup } from "@/content/groups/investor-sections";
 import { getInvestorDocuments } from "@/lib/investor-documents.server";
 
 // Product slugs come from MongoDB, so the sitemap is generated per request.
@@ -45,7 +47,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // One indexable page per filings section, so a search for "Telogica annual
   // report" can land on the section rather than the investors page.
-  const sectionRoutes = docSections.map((s) => ({
+  const { sections: docSections } = await getContent(investorSectionsGroup);
+  const sectionRoutes = docSections.filter((s) => s.key).map((s) => ({
     url: `${base}/investors/documents/${s.key}`,
     lastModified: now,
     changeFrequency: "weekly" as const,

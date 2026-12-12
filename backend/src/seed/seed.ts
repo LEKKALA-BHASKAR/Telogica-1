@@ -11,7 +11,7 @@ import { Product, type Category } from "../models/Product";
 import { Quote } from "../models/Quote";
 import { Review } from "../models/Review";
 import { User } from "../models/User";
-import { commerceOverlay, defaultOverlay } from "./catalogue";
+import { commerceOverlay, defaultOverlay, defenceDetails } from "./catalogue";
 
 interface StaticProduct {
   id: string;
@@ -139,6 +139,14 @@ async function seedProducts() {
     product.stock = overlay.stock;
     product.isFeatured = overlay.isFeatured ?? false;
     product.isActive = true;
+
+    // Curated defence details fill only what is still empty, so admin edits survive a re-seed.
+    const details = defenceDetails[item.id];
+    if (details) {
+      if (!product.subCategory) product.subCategory = details.subCategory ?? "";
+      if (!product.applications?.length) product.applications = details.applications ?? [];
+      if (!product.specs?.length) product.specs = details.specs ?? [];
+    }
 
     await product.save();
     existing ? updated++ : created++;
