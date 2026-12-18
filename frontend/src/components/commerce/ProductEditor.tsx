@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
-import { apiPatch, apiPost, refreshSite, toApiError, type FieldError } from "@/lib/api";
+import { apiPatch, apiPost, apiUpload, refreshSite, toApiError, type FieldError } from "@/lib/api";
 import type { ApiProduct, Category } from "@/lib/types";
 import { ErrorNote, Field, SubmitButton, inputClass } from "./Bits";
 import { Trash, X } from "../Icons";
@@ -22,6 +22,7 @@ interface Draft {
   features: string[];
   specs: { key: string; value: string }[];
   subCategory: string;
+  datasheet: string;
   applications: string[];
   tags: string[];
   price: number;
@@ -44,6 +45,7 @@ const EMPTY: Draft = {
   features: [],
   specs: [],
   subCategory: "",
+  datasheet: "",
   applications: [],
   tags: [],
   price: 0,
@@ -67,6 +69,7 @@ function toDraft(product: ApiProduct): Draft {
     features: product.features ?? [],
     specs: product.specs ?? [],
     subCategory: product.subCategory ?? "",
+    datasheet: product.datasheet ?? "",
     applications: product.applications ?? [],
     tags: product.tags ?? [],
     price: product.price,
@@ -96,6 +99,25 @@ export function ProductEditor({
 
   const set = <K extends keyof Draft>(key: K, value: Draft[K]) =>
     setDraft((d) => ({ ...d, [key]: value }));
+
+  const datasheetInput = useRef<HTMLInputElement>(null);
+  const [uploadingSheet, setUploadingSheet] = useState(false);
+
+  /** Sends the PDF to the server, then fills the field with its public path. */
+  async function uploadDatasheet(file: File) {
+    setUploadingSheet(true);
+    try {
+      const form = new FormData();
+      form.append("file", file);
+      const res = await apiUpload<{ url: string }>("/products/datasheet-upload", form);
+      set("datasheet", res.url);
+      toast.success("Datasheet uploaded — save the product to publish it");
+    } catch (err) {
+      toast.error(toApiError(err).message);
+    } finally {
+      setUploadingSheet(false);
+    }
+  }
 
   const errorFor = (field: string) => fieldErrors.find((e) => e.field === field)?.message;
 
@@ -499,6 +521,51 @@ export function ProductEditor({
               >
                 + Add specification
               </button>
+            </div>
+          </Field>
+
+          {/* Datasheet */}
+          <Field
+            label="Datasheet (PDF)"
+            htmlFor="p-datasheet"
+            hint="Upload a PDF, or paste a public Google Drive / website link. Shown as a Download datasheet button on the product page."
+          >
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <input
+                id="p-datasheet"
+                value={draft.datasheet}
+                onChange={(e) => set("datasheet", e.target.value)}
+                placeholder="https://drive.google.com/file/d/…  or  /datasheets/file.pdf"
+                className={inputClass}
+              />
+              <input
+                ref={datasheetInput}
+                type="file"
+                accept="application/pdf"
+                className="hidden"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (file) void uploadDatasheet(file);
+                  e.target.value = "";
+                }}
+              />
+              <button
+                type="button"
+                disabled={uploadingSheet}
+                onClick={() => datasheetInput.current?.click()}
+                className="shrink-0 rounded-md border border-line px-4 py-2 text-sm font-semibold text-white transition hover:border-teal/50 disabled:opacity-50"
+              >
+                {uploadingSheet ? "Uploading…" : "Upload PDF"}
+              </button>
+              {draft.datasheet && (
+                <button
+                  type="button"
+                  onClick={() => set("datasheet", "")}
+                  className="shrink-0 rounded-md border border-line px-4 py-2 text-sm text-fog transition hover:text-red-300"
+                >
+                  Remove
+                </button>
+              )}
             </div>
           </Field>
 

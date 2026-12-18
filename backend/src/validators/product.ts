@@ -44,6 +44,7 @@ const productBase = z.object({
   features: z.array(z.string().trim().min(1).max(300)).max(60).optional(),
   specs: z.array(specItem).max(60).optional(),
   subCategory: z.string().trim().max(120).optional(),
+  datasheet: z.string().trim().max(2000).optional(),
   applications: z.array(z.string().trim().min(1).max(160)).max(60).optional(),
   tags: z.array(z.string().trim().min(1).max(40)).max(30).optional(),
   price: z.coerce.number().min(0).optional(),

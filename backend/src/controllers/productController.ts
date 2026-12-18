@@ -5,7 +5,7 @@ import { Review } from "../models/Review";
 import { ApiError } from "../utils/ApiError";
 import { asyncHandler } from "../utils/asyncHandler";
 import { buildMeta, escapeRegex, getPagination, resolveSort } from "../utils/query";
-import { UPLOAD_URL_PREFIX } from "../middleware/upload";
+import { DATASHEET_URL_PREFIX, UPLOAD_URL_PREFIX } from "../middleware/upload";
 
 const SORTS: Record<string, Record<string, 1 | -1>> = {
   newest: { createdAt: -1 },
@@ -223,4 +223,12 @@ export const uploadProductImages = asyncHandler(async (req: Request, res: Respon
   if (!files.length) throw ApiError.badRequest("Choose at least one image to upload");
   const urls = files.map((f) => `${UPLOAD_URL_PREFIX}/${f.filename}`);
   res.status(201).json({ success: true, data: { urls } });
+});
+
+export const uploadProductDatasheet = asyncHandler(async (req: Request, res: Response) => {
+  if (!req.file) throw ApiError.badRequest("Choose a PDF datasheet to upload");
+  res.status(201).json({
+    success: true,
+    data: { url: `${DATASHEET_URL_PREFIX}/${req.file.filename}`, size: req.file.size },
+  });
 });

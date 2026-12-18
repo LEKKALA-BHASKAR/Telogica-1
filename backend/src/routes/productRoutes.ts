@@ -2,7 +2,7 @@ import { Router } from "express";
 import * as products from "../controllers/productController";
 import * as reviews from "../controllers/reviewController";
 import { optionalAuth, protect, restrictTo } from "../middleware/auth";
-import { uploadImages } from "../middleware/upload";
+import { uploadDatasheet, uploadImages } from "../middleware/upload";
 import { validate } from "../middleware/validate";
 import { objectIdParam, paginationQuery, productKeyParam } from "../validators/common";
 import { createProductBody, listProductsQuery, updateProductBody } from "../validators/product";
@@ -30,6 +30,7 @@ const admin = [protect, restrictTo("admin")] as const;
 router.get("/admin/all", ...admin, validate({ query: listProductsQuery }), products.adminListProducts);
 router.post("/", ...admin, validate({ body: createProductBody }), products.createProduct);
 router.post("/uploads", ...admin, uploadImages.array("images", 8), products.uploadProductImages);
+router.post("/datasheet-upload", ...admin, uploadDatasheet.single("file"), products.uploadProductDatasheet);
 
 router
   .route("/:id")

@@ -15,7 +15,8 @@ import { getProductByKey } from "@/lib/server-api";
 import { pageMetadata } from "@/lib/seo";
 import { cleanName } from "@/lib/format";
 import { parseDescription } from "@/lib/products";
-import { ArrowRight, Check } from "@/components/Icons";
+import { ArrowRight, Check, FilePdf } from "@/components/Icons";
+import { driveDocumentLinks } from "@/lib/images";
 import { getContent } from "@/content/server";
 import { productDetailGroup } from "@/content/groups/product-detail";
 
@@ -143,6 +144,17 @@ export default async function ProductPage({ params }: { params: { slug: string }
             <div className="mt-7">
               <BuyBox product={product} />
             </div>
+
+            {product.datasheet && (
+              <a
+                href={driveDocumentLinks(product.datasheet)?.view ?? product.datasheet}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-2 rounded-md border border-line bg-base-800 px-4 py-2.5 text-sm font-semibold text-white transition hover:border-teal/50"
+              >
+                <FilePdf className="h-4 w-4 text-teal" /> {c.datasheetLabel}
+              </a>
+            )}
 
             {features.length > 0 && (
               <div className="mt-8">

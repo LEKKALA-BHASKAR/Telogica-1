@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import crypto from "crypto";
 import multer from "multer";
-import { PDF_DIR, UPLOAD_DIR } from "../config/paths";
+import { DATASHEET_DIR, PDF_DIR, UPLOAD_DIR } from "../config/paths";
 import { ApiError } from "../utils/ApiError";
 
 /**
@@ -73,6 +73,39 @@ export const uploadPdf = multer({
   fileFilter: (_req, file, cb) => {
     if (file.mimetype !== "application/pdf") {
       cb(ApiError.badRequest("Only PDF files can be published as investor documents"));
+      return;
+    }
+    cb(null, true);
+  },
+});
+
+/**
+ * Product datasheets. Same rules as investor PDFs: the sanitised original
+ * filename is kept so a datasheet link stays stable, and where the host's disk
+ * is not persistent the panel offers a Google Drive link instead.
+ */
+fs.mkdirSync(DATASHEET_DIR, { recursive: true });
+
+export const DATASHEET_URL_PREFIX = "/datasheets";
+
+const datasheetStorage = multer.diskStorage({
+  destination: (_req, _file, cb) => cb(null, DATASHEET_DIR),
+  filename: (_req, file, cb) => {
+    const stem = path
+      .basename(file.originalname, path.extname(file.originalname))
+      .replace(/[^A-Za-z0-9._-]+/g, "_")
+      .replace(/^[._-]+|[._-]+$/g, "")
+      .slice(0, 120);
+    cb(null, `${stem || "datasheet"}.pdf`);
+  },
+});
+
+export const uploadDatasheet = multer({
+  storage: datasheetStorage,
+  limits: { fileSize: 25 * 1024 * 1024, files: 1 },
+  fileFilter: (_req, file, cb) => {
+    if (file.mimetype !== "application/pdf") {
+      cb(ApiError.badRequest("A datasheet must be a PDF file"));
       return;
     }
     cb(null, true);

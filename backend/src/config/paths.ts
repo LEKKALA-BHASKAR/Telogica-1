@@ -24,6 +24,9 @@ export const UPLOAD_DIR = path.join(FRONTEND_PUBLIC_DIR, "uploads");
 /** Investor PDFs, served by Next at /images/pdf/<file>. */
 export const PDF_DIR = path.join(FRONTEND_PUBLIC_DIR, "images", "pdf");
 
+/** Product datasheet PDFs, served by Next at /datasheets/<file>. */
+export const DATASHEET_DIR = path.join(FRONTEND_PUBLIC_DIR, "datasheets");
+
 /** Product photos committed to the site. */
 export const PRODUCT_IMAGE_DIR = path.join(FRONTEND_PUBLIC_DIR, "products");
 

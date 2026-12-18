@@ -34,6 +34,8 @@ export interface ApiProduct {
   specs?: { key: string; value: string }[];
   /** Product family within a sector (the Category filter). */
   subCategory?: string;
+  /** Datasheet PDF — a site path (/datasheets/x.pdf) or an absolute link. */
+  datasheet?: string;
   applications?: string[];
   tags?: string[];
   price: number;

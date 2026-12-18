@@ -26,6 +26,8 @@ export interface IProduct {
   specs: ISpec[];
   /** Product family within a sector, e.g. "RF Power Amplifiers" — the Category filter. */
   subCategory: string;
+  /** Datasheet PDF: a site path such as /datasheets/x.pdf, or an absolute (e.g. Google Drive) link. */
+  datasheet: string;
   /** Where the product is used, e.g. "Radar systems" — the Applications filter. */
   applications: string[];
   tags: string[];
@@ -73,6 +75,7 @@ const productSchema = new Schema<IProduct, ProductModel>(
       default: [],
     },
     subCategory: { type: String, default: "", trim: true, index: true },
+    datasheet: { type: String, default: "", trim: true },
     applications: { type: [String], default: [], index: true },
     tags: { type: [String], default: [], index: true },
     price: {

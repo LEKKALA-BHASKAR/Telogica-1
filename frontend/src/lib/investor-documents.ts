@@ -58,7 +58,8 @@ export type DocSectionKey =
   | "code-of-ethics"
   | "code-of-conduct"
   | "investor-queries"
-  | "newspaper-publication";
+  | "newspaper-publication"
+  | "details-of-agreements-entered-into-with-the-media-companies-and-or-their-associates";
 
 export interface DocSection {
   /** URL segment, and the key documents are filed under. */
@@ -221,6 +222,11 @@ export const docSections: DocSection[] = [
     blurb: "Contact details for investor queries.",
   },
   {
+    key: "details-of-agreements-entered-into-with-the-media-companies-and-or-their-associates",
+    label: "Details of Agreements Entered into with the Media Companies and/or their Associates",
+    blurb: "Disclosure of agreements entered into with media companies and/or their associates.",
+  },
+  {
     key: "newspaper-publication",
     label: "Newspaper Publication",
     blurb: "Notices and results published in newspapers.",
@@ -249,6 +255,11 @@ export interface InvestorDocument {
  * sorts by `date` where present, so adding a dated entry anywhere is fine.
  */
 export const investorDocuments: InvestorDocument[] = [
+  {
+    title: "Details of agreements entered into with the media companies and/or their associates",
+    section: "details-of-agreements-entered-into-with-the-media-companies-and-or-their-associates",
+    file: "Details_of_agreements_entered_into_with_the_media_companies_andor_their_associates.pdf",
+  },
   {
     title: "Annual Report",
     section: "annual-reports",
