@@ -28,8 +28,17 @@ export function createApp() {
     })
   );
 
+  // CLIENT_URL may list several origins, comma separated. The production
+  // domains are always allowed so a misconfigured host variable cannot lock the
+  // live site's own forms out.
   const allowedOrigins = new Set(
-    [env.CLIENT_URL, "http://localhost:3000", "http://127.0.0.1:3000"].filter(Boolean)
+    [
+      ...env.CLIENT_URL.split(",").map((o) => o.trim().replace(/\/+$/, "")),
+      "https://telogica.com",
+      "https://www.telogica.com",
+      "http://localhost:3000",
+      "http://127.0.0.1:3000",
+    ].filter(Boolean)
   );
   // Next picks the next free port when 3000 is taken, so in development any
   // loopback origin is accepted rather than pinning a single port.
