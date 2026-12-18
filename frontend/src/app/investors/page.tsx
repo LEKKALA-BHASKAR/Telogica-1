@@ -4,7 +4,6 @@ import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading, Button } from "@/components/ui";
 import { CTABand } from "@/components/CTABand";
-import { InvestorDisclosures } from "@/components/InvestorDisclosures";
 import { DocumentSectionGrid } from "@/components/investors/DocumentSectionGrid";
 import { getBse, getCompany, getContent } from "@/content/server";
 import { investorsGroup } from "@/content/groups/investors";
@@ -122,22 +121,6 @@ export default async function InvestorsPage() {
               <p className="mt-5 text-xs text-fog-dim">{k.footnote}</p>
             </div>
           </Reveal>
-        </div>
-      </section>
-
-      {/* LODR disclosures feed */}
-      <section className="border-y border-line/60 bg-base-900">
-        <div className="container-x py-16 sm:py-20">
-          <Reveal>
-            <SectionHeading
-              eyebrow={c.disclosures.eyebrow}
-              title={<>{c.disclosures.title} <span className="text-gradient">{c.disclosures.titleAccent}</span></>}
-              intro={c.disclosures.intro}
-            />
-          </Reveal>
-          <div className="mt-10">
-            <InvestorDisclosures copy={c.disclosures} bse={bse} />
-          </div>
         </div>
       </section>
 
